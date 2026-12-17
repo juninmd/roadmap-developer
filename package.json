@@ -35,18 +35,18 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.0",
     "@typescript/native": "npm:typescript@~7.0.2",
-    "@vitest/coverage-v8": "^5.1.0",
-    "@vitest/mocker": "^5.1.0",
-    "eslint": "^10.15.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/mocker": "^5.1.2",
+    "eslint": "^10.17.0",
     "jiti": "^2.7.0",
-    "markdownlint-cli": "^0.50.0",
-    "mermaid": "^12.2.0",
-    "prettier": "^3.10.1",
+    "markdownlint-cli": "^0.50.1",
+    "mermaid": "^12.4.1",
+    "prettier": "^3.10.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.72.2",
+    "typescript-eslint": "^8.76.0",
     "vitepress": "^2.0.0-alpha.20",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }
