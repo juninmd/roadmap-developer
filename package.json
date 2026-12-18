@@ -7,12 +7,14 @@
     "node": ">=20.19"
   },
   "scripts": {
+    "build": "npm run docs:build",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview",
     "lint": "eslint .",
     "lint:md": "markdownlint \"**/*.md\" --ignore node_modules --ignore .vitepress/dist --ignore playwright-report --ignore test-results",
-    "test": "vitest run",
+    "test": "npm run test:ci",
+    "test:ci": "npm run lint:md && npm run typecheck && npm run test:coverage",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit"
