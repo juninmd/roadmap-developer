@@ -118,11 +118,11 @@ flowchart TD
 
 ## 📦 Deploy
 
-O workflow `.github/workflows/pages.yml` faz o build (`npm ci && GH_PAGES=true NODE_OPTIONS=--max-old-space-size=4096 npm run docs:build`, base `/roadmap-developer/`) e publica `.vitepress/dist` no GitHub Pages a cada push na `master`: [https://juninmd.github.io/roadmap-developer/](https://juninmd.github.io/roadmap-developer/).
-
-O workflow `.github/workflows/validate.yml` roda em pull requests e pushes para `main`/`master` usando a validação reutilizável de `juninmd/base-actions`, que executa build (`npm run build`), lint e testes (`npm test`, cobrindo markdownlint, typecheck e cobertura).
+O workflow `.github/workflows/pages.yml` faz o build (`npm ci && npm run docs:build` com `GH_PAGES=true`, base `/roadmap-developer/`) e publica `.vitepress/dist` no GitHub Pages a cada push na `master`: <https://juninmd.github.io/roadmap-developer/>
 
 Para publicar sua própria cópia, habilite Settings > Pages > Source: GitHub Actions no seu fork.
+
+O workflow `.github/workflows/validate.yml` roda em pull requests e pushes para `main`/`master` usando a validação reutilizável de `juninmd/base-actions`, que executa build (`npm run build`), lint e testes (`npm test`, cobrindo markdownlint, typecheck e cobertura).
 
 ## 🤝 Contribuição
 
