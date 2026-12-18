@@ -23,4 +23,18 @@ test.describe("VitePress Docs E2E", () => {
     // Should have some content
     await expect(page.locator(".vp-doc")).toBeVisible();
   });
+
+  test("tech radar renders and links to a roadmap trail", async ({ page }) => {
+    await page.goto("/radar");
+
+    await expect(page.locator("h1")).toContainText("Tech Radar 2026");
+    await expect(page.locator(".radar svg")).toBeVisible();
+
+    const firstTrailLink = page.locator(".radar-lists a").first();
+    await expect(firstTrailLink).toBeVisible();
+    await firstTrailLink.click();
+
+    await expect(page).toHaveURL(/\/roadmaps\/.+$/);
+    await expect(page.locator(".vp-doc")).toBeVisible();
+  });
 });

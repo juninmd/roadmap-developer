@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { withBase } from "vitepress";
 import { blips, quadrants, rings, type Blip } from "./radar-data";
 
 const SIZE = 640;
@@ -180,7 +181,9 @@ const grouped = computed(() =>
               <span class="num" :class="ringClass(p.blip.ring)">{{
                 p.i + 1
               }}</span>
-              <a v-if="p.blip.link" :href="p.blip.link">{{ p.blip.name }}</a>
+              <a v-if="p.blip.link" :href="withBase(p.blip.link)">{{
+                p.blip.name
+              }}</a>
               <span v-else>{{ p.blip.name }}</span>
             </li>
           </ul>
