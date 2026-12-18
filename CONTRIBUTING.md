@@ -9,21 +9,21 @@ Este projeto usa [VitePress](https://vitepress.dev/) para gerar o site estático
 ### Pré-requisitos
 
 - Node.js (versão 20.19 ou superior)
-- NPM ou Yarn
+- npm (o projeto usa `package-lock.json`)
 
 ### Passos
 
 1.  **Clone o repositório:**
 
     ```bash
-    git clone https://github.com/seu-usuario/roadmap-developer-2026.git
-    cd roadmap-developer-2026
+    git clone https://github.com/juninmd/roadmap-developer.git
+    cd roadmap-developer
     ```
 
 2.  **Instale as dependências:**
 
     ```bash
-    npm install
+    npm ci
     ```
 
 3.  **Rode o servidor de desenvolvimento:**
@@ -50,8 +50,9 @@ Para garantir a qualidade, segurança e estabilidade do projeto, implementamos u
 - **Cobertura de Código:** É exigido um mínimo de 80% de cobertura (linhas, funções, branches e statements).
 - **Testes E2E:** Utilizamos [Playwright](https://playwright.dev/) para garantir que a navegação e renderização do VitePress funcionem corretamente.
 - **Comandos úteis:**
-  - Rodar testes unitários e cobertura: `npm run test:coverage`
-  - Rodar testes E2E: `npm run test:e2e`
+  - Rodar lint de Markdown, typecheck e testes com cobertura: `npm test`
+  - Rodar apenas testes e cobertura: `npm run test:coverage`
+  - Rodar testes E2E (após `npm run build` e `npx playwright install`): `npm run test:e2e`
 
 ### 2. Linting e Formatação
 
@@ -59,14 +60,14 @@ Para garantir a qualidade, segurança e estabilidade do projeto, implementamos u
 - **Arquivos Markdown:** Utilizamos Markdownlint para manter o padrão. Verifique com `npm run lint:md`.
 - **Type Checking:** O projeto usa TypeScript estrito. Valide com `npm run typecheck`.
 
-### 3. Pipeline de CI/CD (`ci.yml`)
+### 3. Pipeline de CI/CD
 
-Nosso fluxo de CI é acionado em todo `push` para `main` ou `develop` e em todo `pull_request` para `main`. Ele consiste em:
+Os workflows ficam em `.github/workflows/`:
 
-1. **Lint:** Executa verificações de ESLint, MarkdownLint, Typecheck e `npm audit` (para vulnerabilidades de segurança).
-2. **Test:** Roda os testes unitários (`vitest`), testes E2E (`playwright`) e faz upload do relatório de cobertura para o Codecov.
-3. **Build:** Gera a build de produção do VitePress.
-4. **Deploy:** Se a mudança for na branch `main`, realiza o deploy automatizado para o GitHub Pages.
+1. **Validate (`validate.yml`):** acionado em `pull_request` e em `push` para `main`/`master`; usa a validação reutilizável de `juninmd/base-actions`, que executa build (`npm run build`), lint (`npm run lint`) e testes (`npm test`, incluindo markdownlint, typecheck e Vitest com cobertura), além da varredura de segredos e auditoria de dependências.
+2. **Deploy Pages (`pages.yml`):** em `push` para `master`, gera o build com `GH_PAGES=true` e publica `.vitepress/dist` no GitHub Pages.
+3. **Security Scan (`security.yml`) e SAST (`sast.yml`):** varredura de segredos e análise estática em `push` para `main`/`master`.
+4. **Release Drafter (`release-drafter.yml`):** atualiza o rascunho de release a partir de pushes e pull requests.
 
 ### 4. Variáveis de Ambiente
 
@@ -87,8 +88,6 @@ Atualmente, o projeto não exige variáveis de ambiente complexas para rodar loc
       B -- No --> D[Rethink]
     ```
     ````
-
-    ```
 
     ```
 

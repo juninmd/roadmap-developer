@@ -18,7 +18,7 @@
 
 </div>
 
-> **Trilhas de estudo para desenvolvedores, do Júnior ao Especialista, em um site estático em português.** Para rodar localmente: `npm install && npm run docs:dev`.
+> **Trilhas de estudo para desenvolvedores, do Júnior ao Especialista, em um site estático em português.** Para rodar localmente: `npm ci && npm run docs:dev`.
 
 ---
 
@@ -27,6 +27,8 @@
 Este projeto foi atualizado para refletir o mercado de tecnologia em **2026**, focando não apenas em código, mas em Inteligência Artificial, Sustentabilidade e Arquitetura Moderna.
 
 - [**Trilha Comum (Base)**](./roadmaps/general/common.md): Git, IA Literacy, Prompt Engineering e Lógica.
+- [**Guia de Estudos**](./roadmaps/general/study-guide.md): Passo a passo do nível Júnior ao Especialista.
+- [**Padrões de Especialista**](./roadmaps/general/2026-specialist-patterns.md): Referências avançadas para arquitetura e carreira.
 - [**Backend**](./roadmaps/backend/backend.md): Microsserviços, IA Engineering (RAG, Agents), Green Software e Observabilidade.
 - [**Frontend**](./roadmaps/frontend/frontend.md): Generative UI, Server Actions, WebGPU e Acessibilidade.
 - [**Full Stack**](./roadmaps/fullstack/fullstack.md): Server Components, Monorepos, Integração de IA e Arquitetura de Sistemas.
@@ -35,6 +37,9 @@ Este projeto foi atualizado para refletir o mercado de tecnologia em **2026**, f
 - [**DevOps & Platform**](./roadmaps/devops/devops.md): Platform Engineering, FinOps e GitOps.
 - [**Engenharia de Dados**](./roadmaps/data/data-engineering.md): Lakehouse, Streaming e Governança.
 - [**Cybersecurity**](./roadmaps/security/cybersecurity.md): Zero Trust, DevSecOps e Segurança de IA.
+- [**QA & Testing**](./roadmaps/qa/qa-testing.md): Playwright, Shift-Left Testing e automação de testes com IA.
+- [**📡 Tech Radar 2026**](./radar.md): Posição de cada tecnologia (Adote, Experimente, Avalie, Evite) com filtro por quadrante e links para as trilhas.
+- [**Conselhos de Carreira**](./advices.md): Dicas de estudo, carreira e saúde mental.
 
 ## 🚀 Rodando Localmente
 
@@ -45,18 +50,28 @@ Para rodar o site de documentação na sua máquina (Node.js 20.19 ou superior):
     ```bash
     git clone https://github.com/juninmd/roadmap-developer.git   # clona o repositório
     cd roadmap-developer                                          # entra na pasta do projeto
-    npm install                                                   # instala as dependências do package.json
+    npm ci                                                        # instala as dependências do package-lock.json
     ```
 
-2.  **Verifique a qualidade e testes:**
+2.  **Verifique a qualidade e os testes:**
 
     ```bash
     npm run lint             # ESLint sobre o projeto
+    npm run lint:md          # markdownlint nos arquivos Markdown
+    npm run typecheck        # tsc --noEmit
+    npm test                 # lint:md + typecheck + Vitest com cobertura (mínimo 80%)
     npm run test:coverage    # Vitest com relatório de cobertura
-    npm run test:e2e         # Playwright (na primeira vez: npx playwright install)
     ```
 
-3.  **Inicie o servidor de desenvolvimento:**
+3.  **Rode os testes E2E (opcional):**
+
+    ```bash
+    npm run build             # gera .vitepress/dist usado pelo docs:preview
+    npx playwright install    # baixa os navegadores (uma vez)
+    npm run test:e2e          # Playwright em Chromium, Firefox e WebKit
+    ```
+
+4.  **Inicie o servidor de desenvolvimento:**
 
     ```bash
     npm run docs:dev         # VitePress em modo de desenvolvimento
@@ -64,12 +79,14 @@ Para rodar o site de documentação na sua máquina (Node.js 20.19 ou superior):
 
     O site estará disponível em `http://localhost:5173`.
 
-4.  **Gere a versão de produção:**
+5.  **Gere a versão de produção:**
 
     ```bash
     npm run docs:build       # gera o site estático em .vitepress/dist
     npm run docs:preview     # serve o build gerado em http://localhost:4173
     ```
+
+    `npm run build` é um alias de `npm run docs:build`.
 
 ## ⚙️ Como Funciona
 
@@ -77,20 +94,33 @@ Cada trilha é um arquivo Markdown em `roadmaps/`. O VitePress lê esses arquivo
 
 ```mermaid
 flowchart TD
-    A["roadmaps/*/*.md<br/>trilhas em Markdown"] --> B["index.md<br/>página inicial"]
+    A["roadmaps/*/*.md e páginas .md<br/>trilhas em Markdown"] --> B["index.md<br/>página inicial"]
     A --> C[".vitepress/config.mts<br/>nav, sidebar e Mermaid"]
-    B --> D["npm run docs:build<br/>VitePress build"]
-    C --> D
-    D --> E[".vitepress/dist<br/>HTML estático"]
-    E --> F["GitHub Pages<br/>publica .vitepress/dist"]
+    A --> D[".vitepress/theme/<br/>tema custom, TechRadar.vue e radar-data.ts"]
+    B --> E["npm run docs:build<br/>VitePress build"]
+    C --> E
+    D --> E
+    E --> F[".vitepress/dist<br/>HTML estático"]
+    F --> G["GitHub Pages<br/>publica .vitepress/dist"]
 ```
 
 - **Sem servidor de aplicação:** o resultado do build são arquivos estáticos; não há banco de dados nem API em execução.
 - **Diagramas Mermaid** são renderizados no build pelo `vitepress-plugin-mermaid`, configurado em `.vitepress/config.mts`.
+- **Tech Radar:** a página `radar.md` renderiza o componente `.vitepress/theme/TechRadar.vue` com os dados de `.vitepress/theme/radar-data.ts`; os links usam `withBase` para funcionar tanto em `/` quanto no subcaminho do GitHub Pages.
+
+### 📁 Estrutura do Repositório
+
+- `roadmaps/` — trilhas de estudo em Markdown, separadas por área (`ai/`, `backend/`, `data/`, `devops/`, `frontend/`, `fullstack/`, `general/`, `mobile/`, `qa/`, `security/`).
+- `.vitepress/` — configuração do site (`config.mts`), tema customizado, `TechRadar.vue`, dados do radar e CSS.
+- `utils/link-checker.ts` — extração e verificação de links Markdown usada pelos testes unitários.
+- `tests/` — testes Vitest (`tests/link-checker.test.ts`); `tests-e2e/` — fluxos Playwright.
+- `.github/workflows/` — `validate.yml` (validação reutilizável via base-actions em push/PR), `pages.yml` (deploy no GitHub Pages), `sast.yml`, `security.yml` e `release-drafter.yml`.
 
 ## 📦 Deploy
 
-O workflow `.github/workflows/pages.yml` faz o build (`npm ci && npm run docs:build` com `GH_PAGES=true`, base `/roadmap-developer/`) e publica `.vitepress/dist` no GitHub Pages a cada push na `master`: https://juninmd.github.io/roadmap-developer/
+O workflow `.github/workflows/pages.yml` faz o build (`npm ci && GH_PAGES=true NODE_OPTIONS=--max-old-space-size=4096 npm run docs:build`, base `/roadmap-developer/`) e publica `.vitepress/dist` no GitHub Pages a cada push na `master`: [https://juninmd.github.io/roadmap-developer/](https://juninmd.github.io/roadmap-developer/).
+
+O workflow `.github/workflows/validate.yml` roda em pull requests e pushes para `main`/`master` usando a validação reutilizável de `juninmd/base-actions`, que executa build (`npm run build`), lint e testes (`npm test`, cobrindo markdownlint, typecheck e cobertura).
 
 Para publicar sua própria cópia, habilite Settings > Pages > Source: GitHub Actions no seu fork.
 
@@ -102,8 +132,8 @@ Leia nosso [Guia de Contribuição](./CONTRIBUTING.md) para saber como ajudar.
 ## ⚠️ Limitações Conhecidas
 
 - Requer Node.js 20.19 ou superior (`engines` em `package.json`).
-- O teste E2E roda em Chromium, Firefox e WebKit. Sem os navegadores do Playwright instalados (`npx playwright install`), os projetos Firefox e WebKit falham.
-- O repositório não traz workflow de deploy; ver [Deploy](#-deploy).
+- O teste E2E roda em Chromium, Firefox e WebKit e depende do build em `.vitepress/dist`; sem os navegadores do Playwright instalados (`npx playwright install`), os projetos Firefox e WebKit falham.
+- O deploy acontece apenas em push na `master`; pull requests não geram preview publicado.
 
 ## 📄 Licença
 
