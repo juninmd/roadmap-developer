@@ -114,7 +114,23 @@ flowchart TD
 - `.vitepress/` — configuração do site (`config.mts`), tema customizado, `TechRadar.vue`, dados do radar e CSS.
 - `utils/link-checker.ts` — extração e verificação de links Markdown usada pelos testes unitários.
 - `tests/` — testes Vitest (`tests/link-checker.test.ts`); `tests-e2e/` — fluxos Playwright.
-- `.github/workflows/` — `validate.yml` (validação reutilizável via base-actions em push/PR), `pages.yml` (deploy no GitHub Pages), `sast.yml`, `security.yml` e `release-drafter.yml`.
+- `.github/workflows/` — `validate.yml`, `security.yml`, `sast.yml` e `comments-scan.yml` (guardrails reutilizáveis via `juninmd/base-actions@main`), `release-drafter.yml` (notas de release via base-actions) e `pages.yml` (deploy no GitHub Pages).
+
+## 🛡️ CI e Guardrails
+
+Os workflows de CI deste repositório chamam os reusable workflows de `juninmd/base-actions` pelo branch `main` (nunca por SHA), com `permissions` mínimas declaradas no topo, `concurrency` nos fluxos de pull request e sem cron próprio — a automação central da frota cuida das varreduras agendadas.
+
+| Workflow | Guardrail base-actions | Gatilhos |
+| --- | --- | --- |
+| `.github/workflows/validate.yml` | `reusable-validate.yml@main` — build, lint, typecheck, testes, cobertura e segredos | `pull_request`, `push` em `main`/`master` |
+| `.github/workflows/security.yml` | `reusable-security-scan.yml@main` — segredos no histórico git (Gitleaks + TruffleHog) | `push` em `main`/`master`, `pull_request`, `workflow_dispatch` |
+| `.github/workflows/sast.yml` | `reusable-sast.yml@main` — TruffleHog, Trivy, Semgrep e zizmor no filesystem | `push` em `main`/`master`, `pull_request`, `workflow_dispatch` |
+| `.github/workflows/comments-scan.yml` | `reusable-comments-scan.yml@main` — segredos em issues, PRs, reviews e comentários | `issue_comment`, `issues`, `pull_request_review`, `pull_request_review_comment`, `workflow_dispatch` |
+| `.github/workflows/release-drafter.yml` | `reusable-release-drafter.yml@main` — rascunho de release e autolabeler | `push` em `main`/`master`, `pull_request_target` (`opened`, `reopened`, `synchronize`) |
+
+- Actions de terceiros, quando usadas, são fixadas por SHA de commit de 40 caracteres com a tag em comentário; `juninmd/base-actions` é sempre referenciada por `@main`.
+- O `comments-scan` usa apenas gatilhos de eventos e `workflow_dispatch`, sem `schedule`/cron, para preservar o custo de Actions.
+- A configuração do Release Drafter está em `.github/release-drafter.yml` (categorias, autolabeler por Conventional Commits e version resolver).
 
 ## 📦 Deploy
 

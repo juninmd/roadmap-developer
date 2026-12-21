@@ -1,9 +1,12 @@
-﻿name: Validate
+name: Validate
 
 on:
   pull_request:
   push:
     branches: [main, master]
+
+permissions:
+  contents: read
 
 concurrency:
   group: validate-${{ github.ref }}
@@ -11,4 +14,6 @@ concurrency:
 
 jobs:
   check:
+    permissions:
+      contents: read
     uses: juninmd/base-actions/.github/workflows/reusable-validate.yml@main
