@@ -2,6 +2,7 @@ name: SAST
 
 on:
   workflow_dispatch:
+  pull_request:
   push:
     branches:
       - main
@@ -10,9 +11,16 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: sast-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   sast:
+    permissions:
+      contents: read
     uses: juninmd/base-actions/.github/workflows/reusable-sast.yml@main
     with:
       # Relatorio no primeiro ciclo; aperte para true depois do triage.
       fail-semgrep: false
+      fail-zizmor: false
