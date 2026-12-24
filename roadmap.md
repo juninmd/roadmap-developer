@@ -10,7 +10,14 @@ Responda a 4 perguntas rápidas e descubra qual das 9 trilhas de especializaçã
 
 <script setup>
 import TrailQuiz from "./.vitepress/theme/components/TrailQuiz.vue";
+import StudyPlanExport from "./.vitepress/theme/components/StudyPlanExport.vue";
 </script>
+
+## 📤 Meu plano de estudos
+
+Seu progresso nas trilhas fica salvo neste navegador. Quando quiser estudar offline ou compartilhar seu plano, baixe um checklist em Markdown com os tópicos já concluídos.
+
+<StudyPlanExport />
 
 ## 🎯 Visão do Produto
 
