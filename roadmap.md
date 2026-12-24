@@ -2,6 +2,16 @@
 
 O **Desenvolvedor Completo 2026** é um guia para desenvolvedores de todos os níveis (do Júnior ao Especialista) se atualizarem no cenário atual (out/2026): fundamentos sólidos, desenvolvimento assistido por IA com revisão humana, arquitetura pragmática, eficiência de recursos (Green Software) e WebAssembly.
 
+## 🧭 Qual trilha combina com você?
+
+Responda a 4 perguntas rápidas e descubra qual das 9 trilhas de especialização combina mais com seu momento de carreira. O resultado aparece na hora, sem cadastro e sem sair da página.
+
+<TrailQuiz />
+
+<script setup>
+import TrailQuiz from "./.vitepress/theme/components/TrailQuiz.vue";
+</script>
+
 ## 🎯 Visão do Produto
 
 Ajudar pessoas a trilhar uma carreira de desenvolvimento de software com foco em fundamentos (algoritmos, redes, SQL, Git), uso responsável de agentes de código e MCP, pensamento arquitetural e soft skills. A sintaxe das linguagens importa, mas decidir, verificar e comunicar importa mais.
