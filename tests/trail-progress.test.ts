@@ -4,6 +4,7 @@ import {
   calculateProgress,
   clearCompletedTopics,
   createStorageKey,
+  isTrailPath,
   loadCompletedTopics,
   normalizeTopicIds,
   normalizeTopics,
@@ -25,6 +26,24 @@ function memoryStorage(initial: Record<string, string> = {}): ProgressStorage {
     },
   };
 }
+
+describe("isTrailPath", () => {
+  it("matches markdown files inside the roadmaps directory", () => {
+    expect(isTrailPath("roadmaps/frontend/frontend.md")).toBe(true);
+    expect(isTrailPath("/roadmaps\\ai\\artificial-intelligence.md")).toBe(true);
+  });
+
+  it("rejects pages outside roadmaps and malformed paths", () => {
+    expect(isTrailPath("index.md")).toBe(false);
+    expect(isTrailPath("radar.md")).toBe(false);
+    expect(isTrailPath("roadmaps/")).toBe(false);
+    expect(isTrailPath("roadmaps/.md")).toBe(false);
+    expect(isTrailPath("roadmaps//frontend.md")).toBe(false);
+    expect(isTrailPath("roadmaps/../secret.md")).toBe(false);
+    expect(isTrailPath("roadmaps/frontend/frontend.html")).toBe(false);
+    expect(isTrailPath("   ")).toBe(false);
+  });
+});
 
 describe("createStorageKey", () => {
   it("prefixes and normalizes roadmap paths", () => {

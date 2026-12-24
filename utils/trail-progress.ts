@@ -10,12 +10,34 @@ export interface ProgressStorage {
 }
 
 export const STORAGE_PREFIX = "roadmap-progress:v1:";
+export const TRAIL_ROUTE_PREFIX = "roadmaps/";
 
-export function createStorageKey(relativePath: string): string {
-  const normalized = relativePath
+export function normalizeRelativePath(relativePath: string): string {
+  return relativePath
     .trim()
     .replace(/\\/g, "/")
-    .replace(/^\/+/, "")
+    .replace(/^\/+/, "");
+}
+
+export function isTrailPath(relativePath: string): boolean {
+  const normalized = normalizeRelativePath(relativePath);
+  if (
+    !normalized.startsWith(TRAIL_ROUTE_PREFIX) ||
+    !normalized.endsWith(".md")
+  ) {
+    return false;
+  }
+  const rest = normalized.slice(TRAIL_ROUTE_PREFIX.length);
+  if (!rest || rest.startsWith("/")) return false;
+  const segments = normalized.split("/");
+  const allValid = segments.every(
+    (segment) => segment.length > 0 && segment !== "." && segment !== "..",
+  );
+  return allValid && segments[segments.length - 1].length > 3;
+}
+
+export function createStorageKey(relativePath: string): string {
+  const normalized = normalizeRelativePath(relativePath)
     .replace(/[^a-zA-Z0-9/_.-]+/g, "-")
     .replace(/-+/g, "-");
   return `${STORAGE_PREFIX}${normalized || "unknown"}`;

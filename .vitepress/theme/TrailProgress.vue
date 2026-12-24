@@ -5,6 +5,7 @@ import {
   calculateProgress,
   clearCompletedTopics,
   createStorageKey,
+  isTrailPath,
   loadCompletedTopics,
   normalizeTopics,
   saveCompletedTopics,
@@ -18,9 +19,7 @@ const topics = ref<TrailTopic[]>([]);
 const completed = ref<string[]>([]);
 const ready = ref(false);
 
-const isTrailPage = computed(() =>
-  /^roadmaps\/.+\.md$/.test(page.value.relativePath),
-);
+const isTrailPage = computed(() => isTrailPath(page.value.relativePath));
 const storageKey = computed(() => createStorageKey(page.value.relativePath));
 const visible = computed(
   () => ready.value && isTrailPage.value && topics.value.length > 0,
