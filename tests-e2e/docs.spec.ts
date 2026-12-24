@@ -38,3 +38,17 @@ test.describe("VitePress Docs E2E", () => {
     await expect(page.locator(".vp-doc")).toBeVisible();
   });
 });
+
+test("trail page links to this repository and to its own source file", async ({
+  page,
+}) => {
+  await page.goto("/roadmaps/backend/backend");
+  const repo = "https://github.com/juninmd/roadmap-developer";
+  await expect(page.locator(".VPNavBar .VPSocialLink")).toHaveAttribute(
+    "href",
+    repo,
+  );
+  await expect(
+    page.getByRole("link", { name: "Sugerir uma mudança nesta página" }),
+  ).toHaveAttribute("href", `${repo}/edit/master/roadmaps/backend/backend.md`);
+});
