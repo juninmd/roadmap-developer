@@ -12,6 +12,9 @@ flowchart TD
     Arch --> Perf(Performance & Web Vitals)
     Perf --> AI(IA Engineering & Generative UI)
     AI --> Spec([Especialista])
+
+    style Start fill:#5a49e8,stroke:#4b3bd1,color:#fff
+    style Spec fill:#22d3ee,stroke:#0891b2,color:#0b0b0b
 ```
 
 Esta trilha cobre o frontend de ponta a ponta: fundamentos, frameworks, qualidade (testes, a11y, segurança), performance e uso de IA na interface e no seu fluxo de trabalho.

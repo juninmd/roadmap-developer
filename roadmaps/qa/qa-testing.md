@@ -13,8 +13,8 @@ flowchart TD
     Perf --> AI(AI-Assisted QA & Shift-Left)
     AI --> Spec([Especialista em Qualidade])
 
-    style Start fill:#f9f,stroke:#333,stroke-width:2px
-    style Spec fill:#bbf,stroke:#333,stroke-width:2px
+    style Start fill:#5a49e8,stroke:#4b3bd1,color:#fff
+    style Spec fill:#22d3ee,stroke:#0891b2,color:#0b0b0b
 ```
 
 QA vai além de caçar bugs. O papel é reduzir risco: definir estratégia de testes, prevenir falhas cedo e manter a verificação automatizada e confiável no pipeline.

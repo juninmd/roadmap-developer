@@ -12,8 +12,8 @@ flowchart TD
     LocalFirst --> FinOps(Green Software & FinOps)
     FinOps --> Spec([Decisões Baseadas em Medição])
 
-    style Start fill:#f9f,stroke:#333,stroke-width:2px
-    style Spec fill:#bbf,stroke:#333,stroke-width:2px
+    style Start fill:#5a49e8,stroke:#4b3bd1,color:#fff
+    style Spec fill:#22d3ee,stroke:#0891b2,color:#0b0b0b
 ```
 
 Nível Sênior/Staff é menos sobre dominar muitas ferramentas e mais sobre decidir bem: entender trade-offs, medir antes de otimizar e documentar o raciocínio (ADRs, RFCs). Nenhum padrão abaixo é obrigatório; cada um resolve um problema específico.

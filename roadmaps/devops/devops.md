@@ -15,8 +15,8 @@ flowchart TD
     Obs --> Plat(Platform Engineering & FinOps)
     Plat --> Spec([Especialista])
 
-    style Start fill:#f9f,stroke:#333,stroke-width:2px
-    style Spec fill:#bbf,stroke:#333,stroke-width:2px
+    style Start fill:#5a49e8,stroke:#4b3bd1,color:#fff
+    style Spec fill:#22d3ee,stroke:#0891b2,color:#0b0b0b
 ```
 
 DevOps é cultura, mas alguém precisa operar o Kubernetes. Esta trilha leva você do terminal até a construção de plataformas internas, para que o código chegue à produção com segurança, rapidez e confiabilidade.

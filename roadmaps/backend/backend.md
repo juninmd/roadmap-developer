@@ -14,6 +14,9 @@ flowchart TD
     DevOps --> Arch(Arquitetura: Monolito Modular/Event-Driven)
     Arch --> AI(AI Engineering: LLMs, MCP & Agentes)
     AI --> Spec([Especialista])
+
+    style Start fill:#5a49e8,stroke:#4b3bd1,color:#fff
+    style Spec fill:#22d3ee,stroke:#0891b2,color:#0b0b0b
 ```
 
 Esta trilha cobre o caminho de quem constrói APIs e serviços confiáveis, seguros e com custo sob controle, incluindo a integração com LLMs e agentes.

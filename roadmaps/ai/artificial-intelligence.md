@@ -10,6 +10,9 @@ flowchart TD
     DL --> RAG(RAG & Vector DBs)
     RAG --> Agents(Agentes, MCP & Evals)
     Agents --> Spec([Especialista])
+
+    style Start fill:#5a49e8,stroke:#4b3bd1,color:#fff
+    style Spec fill:#22d3ee,stroke:#0891b2,color:#0b0b0b
 ```
 
 Em 2026, usar uma API de LLM é o ponto de partida, não a especialização. O diferencial está em construir sistemas confiáveis: dados bem preparados, contexto bem montado, agentes com ferramentas controladas, avaliação contínua, custo e latência sob controle, e conformidade com a regulação.

@@ -17,8 +17,8 @@ flowchart TD
     Mid --> Sr(Fase 3: O Arquiteto - Sênior/Especialista)
     Sr --> Mastery([Aprendizado Contínuo])
 
-    style Start fill:#f9f,stroke:#333,stroke-width:2px
-    style Mastery fill:#bbf,stroke:#333,stroke-width:2px
+    style Start fill:#5a49e8,stroke:#4b3bd1,color:#fff
+    style Mastery fill:#22d3ee,stroke:#0891b2,color:#0b0b0b
 ```
 
 Com agentes escrevendo parte do código, o valor do desenvolvedor se desloca para entender o problema, decidir, verificar e comunicar. Este guia ajuda a investir tempo no que mais rende.
