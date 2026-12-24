@@ -1,3 +1,7 @@
+---
+description: "Passo a passo de estudos em português, do nível Júnior ao Especialista, para organizar o que aprender em cada etapa."
+---
+
 # 📚 Guia de Estudos 2026: Do Júnior ao Especialista
 
 > **Edição 2026 (atualizada em out/2026):** como organizar seus estudos com fundamentos sólidos, uso responsável de IA e foco em carreira.

@@ -1,3 +1,7 @@
+---
+description: "Trilha de frontend em português: React, Next.js, Server Components, acessibilidade, WebGPU e IA no navegador."
+---
+
 # 🎨 Trilha Frontend: Construindo Experiências de Usuário
 
 > **Edição 2026:** React 19+ com Compiler, Next.js 16, TypeScript, Tailwind v4, acessibilidade, performance (INP), IA aplicada e Local-First.

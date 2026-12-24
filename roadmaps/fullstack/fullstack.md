@@ -1,3 +1,7 @@
+---
+description: "Trilha full stack em português: frontend e backend juntos, monorepos, integração de IA e arquitetura de sistemas."
+---
+
 # 🥞 Trilha Full Stack: O Domínio Completo
 
 > **Edição 2026:** Meta-frameworks (Next.js, Nuxt, TanStack Start), Server Components, TypeScript ponta a ponta, segurança, observabilidade e integração de IA.

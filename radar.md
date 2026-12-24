@@ -1,4 +1,5 @@
 ---
+description: "Tech Radar 2026 em português: o que adotar, experimentar, avaliar ou evitar, com filtro por quadrante e link para cada trilha."
 aside: false
 ---
 

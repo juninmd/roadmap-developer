@@ -1,3 +1,7 @@
+---
+description: "Referências avançadas de arquitetura e carreira para quem já é sênior e quer chegar a especialista."
+---
+
 # 🌟 Padrões de Especialista 2026
 
 > **Edição 2026 (atualizada em out/2026):** padrões que um Sênior/Staff precisa saber avaliar. Para cada um: quando usar, quando evitar e como medir.

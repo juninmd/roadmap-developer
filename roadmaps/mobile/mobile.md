@@ -1,3 +1,7 @@
+---
+description: "Trilha mobile em português: apps nativos, Kotlin Multiplatform e IA rodando no próprio dispositivo."
+---
+
 # 📱 Trilha Mobile: O Mundo na Palma da Mão
 
 > **Edição 2026:** Swift 6, Kotlin 2.x/KMP, Compose Multiplatform no iOS, React Native (New Architecture) com Expo, Flutter, On-Device AI e agentes de código.

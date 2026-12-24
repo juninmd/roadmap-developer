@@ -1,5 +1,6 @@
 import { defineConfig } from "vitepress";
 import { withMermaid } from "vitepress-plugin-mermaid";
+import { shareTags, SITE_URL } from "../utils/share-meta";
 
 // GitHub Pages serves the site under /<repo>/; local dev and e2e keep the root.
 const base = process.env.GH_PAGES ? "/roadmap-developer/" : "/";
@@ -9,7 +10,7 @@ export default withMermaid(
     lang: "pt-BR",
     title: "Roadmap Developer 2026",
     description:
-      "Guia completo e atualizado para desenvolvedores em 2026. Transformado em site com VitePress.",
+      "Trilhas de estudo gratuitas em português para desenvolvedores, do Júnior ao Especialista, com fundamentos, carreira e uso responsável de IA.",
     base,
     cleanUrls: true,
     lastUpdated: true,
@@ -24,10 +25,11 @@ export default withMermaid(
       ["link", { rel: "icon", href: `${base}logo.svg` }],
       ["meta", { property: "og:type", content: "website" }],
       ["meta", { property: "og:locale", content: "pt_BR" }],
-      ["meta", { property: "og:title", content: "Roadmap Developer 2026" }],
       ["meta", { property: "og:site_name", content: "Roadmap Developer 2026" }],
-      ["meta", { property: "og:image", content: `${base}logo.svg` }],
     ],
+    sitemap: { hostname: SITE_URL },
+    transformHead: ({ pageData, description }) =>
+      shareTags({ ...pageData, description: pageData.description || description }),
     vite: {
       ssr: {
         noExternal: ["mermaid", "vitepress-plugin-mermaid"],

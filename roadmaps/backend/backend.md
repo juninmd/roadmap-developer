@@ -1,3 +1,7 @@
+---
+description: "Trilha de backend em português: linguagens, APIs seguras, bancos de dados, observabilidade e integração com LLMs e agentes."
+---
+
 # 🗄️ Trilha Backend: O Arquiteto dos Bastidores
 
 > **Edição 2026:** TypeScript/Go/Python/Java/Rust, APIs seguras, dados confiáveis, observabilidade e integração de LLMs e agentes.

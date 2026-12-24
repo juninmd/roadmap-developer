@@ -1,3 +1,7 @@
+---
+description: "Trilha de inteligência artificial em português: RAG, agentes, avaliação de modelos, LLMOps e fine-tuning."
+---
+
 # 🤖 Trilha de Inteligência Artificial: Do Modelo ao Agente em Produção
 
 > **Edição 2026:** Atualizada para sistemas de IA compostos, agentes, MCP/A2A, evals e conformidade (EU AI Act).
