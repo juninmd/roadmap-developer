@@ -14,7 +14,7 @@ hero:
       link: /roadmaps/general/common.md
     - theme: alt
       text: Escolher Especialização
-      link: /roadmaps/backend/backend.md
+      link: /roadmap#qual-trilha
 
 features:
   - title: Visão Geral (ROADMAP)

@@ -2,7 +2,7 @@
 
 O **Desenvolvedor Completo 2026** é um guia para desenvolvedores de todos os níveis (do Júnior ao Especialista) se atualizarem no cenário atual (out/2026): fundamentos sólidos, desenvolvimento assistido por IA com revisão humana, arquitetura pragmática, eficiência de recursos (Green Software) e WebAssembly.
 
-## 🧭 Qual trilha combina com você?
+## 🧭 Qual trilha combina com você? {#qual-trilha}
 
 Responda a 4 perguntas rápidas e descubra qual das 9 trilhas de especialização combina mais com seu momento de carreira. O resultado aparece na hora, sem cadastro e sem sair da página.
 
