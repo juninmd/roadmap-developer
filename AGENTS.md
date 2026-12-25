@@ -4,7 +4,7 @@ Roadmap de desenvolvedor 2026: a VitePress static guide (pt-BR) with learning pa
 
 ## Stack
 
-- VitePress (`.vitepress/`), `vitepress-plugin-mermaid`, Vue theme components (`TechRadar.vue`)
+- VitePress (`.vitepress/`), `vitepress-plugin-mermaid`, Vue theme components (`TechRadar.vue`, `TrailProgress.vue`, `components/TrailQuiz.vue`, `components/StudyPlanExport.vue`)
 - Node.js >= 20.19, npm (`package-lock.json`), TypeScript (`tsc --noEmit`)
 - Tests: Vitest (`tests/`), Playwright (`tests-e2e/`), ESLint, markdownlint
 
@@ -21,7 +21,7 @@ Roadmap de desenvolvedor 2026: a VitePress static guide (pt-BR) with learning pa
 - `roadmaps/` — learning paths as Markdown: `ai/`, `backend/`, `data/`, `devops/`, `frontend/`, `fullstack/`, `general/`, `mobile/`, `qa/`, `security/`
 - `roadmap.md`, `advices.md`, `radar.md`, `index.md` — top-level pages
 - `.vitepress/config.mts` — menu, sidebar and plugins; `.vitepress/theme/` — custom theme and radar data
-- `utils/link-checker.ts` — link checker used by `tests/link-checker.test.ts`
+- `utils/` — logic without UI, each with a Vitest file: `trail-recommender.ts` (quiz), `trail-progress.ts` (checklist), `study-plan.ts` (Markdown export), `link-checker.ts`
 - `.github/workflows/` — `validate.yml` (base-actions reusable validation), `pages.yml` (deploy), `sast.yml`, `security.yml`, `release-drafter.yml`
 
 ## Content guidelines
@@ -42,6 +42,8 @@ Roadmap de desenvolvedor 2026: a VitePress static guide (pt-BR) with learning pa
 ## Gotchas
 
 - Deploy is automatic on push to `master` (`pages.yml`, base-actions `reusable-pages`). Never push to `master` directly.
+- Every `h2` of a page in `roadmaps/` becomes a topic of the progress checklist, and its id is the key saved in the reader's browser (`roadmap-progress:v1:<path>`). Renaming an `h2` or moving a file drops progress already saved.
+- `npm run test:e2e` tests the build in `.vitepress/dist`: run `npm run docs:build` first. It needs the Playwright browsers.
 - `.vitepress/dist` and `test-results/` are generated and git-ignored.
 
 <!-- base-actions-main-policy -->

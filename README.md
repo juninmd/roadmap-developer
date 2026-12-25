@@ -4,9 +4,9 @@
 
 # Roadmap Developer 2026
 
-<h3>O Guia Definitivo para sua Carreira na Era da IA</h3>
+<h3>Trilhas de estudo em português para quem desenvolve software, do Júnior ao Especialista</h3>
 
-<p>Trilhas de estudo completas, desde o nível Júnior até Especialista, transformadas em um site estático moderno com VitePress.</p>
+<p><a href="https://juninmd.github.io/roadmap-developer/"><strong>Abrir o site</strong></a> · <a href="https://juninmd.github.io/roadmap-developer/roadmap">Descobrir minha trilha</a> · <a href="https://juninmd.github.io/roadmap-developer/radar">Tech Radar</a></p>
 
 <a href="https://github.com/juninmd/roadmap-developer/actions/workflows/validate.yml"><img src="https://github.com/juninmd/roadmap-developer/actions/workflows/validate.yml/badge.svg?branch=master" alt="Status do workflow Validate"></a>
 <a href="https://github.com/juninmd/roadmap-developer/blob/master/LICENSE"><img src="https://img.shields.io/github/license/juninmd/roadmap-developer?style=flat-square" alt="Licença MIT"></a>
@@ -18,13 +18,20 @@
 
 </div>
 
-> **Trilhas de estudo para desenvolvedores, do Júnior ao Especialista, em um site estático em português.** Para rodar localmente: `npm ci && npm run docs:dev`.
+Site gratuito, sem cadastro. Para rodar na sua máquina: `npm ci && npm run docs:dev`.
 
----
+## 🧭 O Que Dá para Fazer no Site
 
-## 🗺️ O Que Você Vai Encontrar
+| Descobrir por onde ir | Ver o que adotar ou evitar |
+| --- | --- |
+| <img src=".github/assets/screenshots/quiz.png" alt="Resultado do teste: trilha recomendada Backend, 86% de compatibilidade, com DevOps como segunda opção" width="420" /> | <img src=".github/assets/screenshots/radar.png" alt="Tech Radar 2026 no tema escuro, com tecnologias em quatro anéis: Adote, Experimente, Avalie e Evite" width="420" /> |
+| Quatro perguntas indicam a trilha que mais combina com você. | O Tech Radar filtra por quadrante e leva à trilha de cada tecnologia. |
 
-Este projeto foi atualizado para refletir o mercado de tecnologia em **2026**, focando não apenas em código, mas em Inteligência Artificial, Sustentabilidade e Arquitetura Moderna.
+- **Marcar o que já estudou:** cada trilha tem uma lista de tópicos e uma barra de progresso, salvas só no seu navegador.
+- **Levar o plano com você:** a página Visão Geral baixa um checklist em Markdown com o que você já concluiu.
+- **Buscar** em todas as trilhas com `Ctrl K`.
+
+## 🗺️ Trilhas
 
 - [**Trilha Comum (Base)**](./roadmaps/general/common.md): Git, IA Literacy, Prompt Engineering e Lógica.
 - [**Guia de Estudos**](./roadmaps/general/study-guide.md): Passo a passo do nível Júnior ao Especialista.
@@ -38,7 +45,6 @@ Este projeto foi atualizado para refletir o mercado de tecnologia em **2026**, f
 - [**Engenharia de Dados**](./roadmaps/data/data-engineering.md): Lakehouse, Streaming e Governança.
 - [**Cybersecurity**](./roadmaps/security/cybersecurity.md): Zero Trust, DevSecOps e Segurança de IA.
 - [**QA & Testing**](./roadmaps/qa/qa-testing.md): Playwright, Shift-Left Testing e automação de testes com IA.
-- [**📡 Tech Radar 2026**](./radar.md): Posição de cada tecnologia (Adote, Experimente, Avalie, Evite) com filtro por quadrante e links para as trilhas.
 - [**Conselhos de Carreira**](./advices.md): Dicas de estudo, carreira e saúde mental.
 
 ## 🚀 Rodando Localmente
@@ -96,7 +102,7 @@ Cada trilha é um arquivo Markdown em `roadmaps/`. O VitePress lê esses arquivo
 flowchart TD
     A["roadmaps/*/*.md e páginas .md<br/>trilhas em Markdown"] --> B["index.md<br/>página inicial"]
     A --> C[".vitepress/config.mts<br/>nav, sidebar e Mermaid"]
-    A --> D[".vitepress/theme/<br/>tema custom, TechRadar.vue e radar-data.ts"]
+    A --> D[".vitepress/theme/<br/>tema, radar, teste de trilha e progresso"]
     B --> E["npm run docs:build<br/>VitePress build"]
     C --> E
     D --> E
@@ -104,41 +110,35 @@ flowchart TD
     F --> G["GitHub Pages<br/>publica .vitepress/dist"]
 ```
 
-- **Sem servidor de aplicação:** o resultado do build são arquivos estáticos; não há banco de dados nem API em execução.
+- **Sem servidor de aplicação:** o resultado do build são arquivos estáticos; não há banco de dados nem API em execução. O progresso fica no `localStorage` do navegador de cada pessoa.
 - **Diagramas Mermaid** são renderizados no build pelo `vitepress-plugin-mermaid`, configurado em `.vitepress/config.mts`.
 - **Tech Radar:** a página `radar.md` renderiza o componente `.vitepress/theme/TechRadar.vue` com os dados de `.vitepress/theme/radar-data.ts`; os links usam `withBase` para funcionar tanto em `/` quanto no subcaminho do GitHub Pages.
 
 ### 📁 Estrutura do Repositório
 
 - `roadmaps/` — trilhas de estudo em Markdown, separadas por área (`ai/`, `backend/`, `data/`, `devops/`, `frontend/`, `fullstack/`, `general/`, `mobile/`, `qa/`, `security/`).
-- `.vitepress/` — configuração do site (`config.mts`), tema customizado, `TechRadar.vue`, dados do radar e CSS.
-- `utils/link-checker.ts` — extração e verificação de links Markdown usada pelos testes unitários.
-- `tests/` — testes Vitest (`tests/link-checker.test.ts`); `tests-e2e/` — fluxos Playwright.
+- `.vitepress/` — configuração do site (`config.mts`) e tema: `TechRadar.vue`, `TrailProgress.vue`, `components/` (teste de trilha e exportação do plano), dados do radar e CSS.
+- `utils/` — regras sem interface, cobertas pelos testes: `trail-recommender.ts` (teste de trilha), `trail-progress.ts` (progresso), `study-plan.ts` (exportação) e `link-checker.ts` (links dos arquivos Markdown).
+- `tests/` — testes Vitest; `tests-e2e/` — fluxos Playwright.
 - `.github/workflows/` — `validate.yml`, `security.yml`, `sast.yml` e `comments-scan.yml` (guardrails reutilizáveis via `juninmd/base-actions@main`), `release-drafter.yml` (notas de release via base-actions) e `pages.yml` (deploy no GitHub Pages).
 
-## 🛡️ CI e Guardrails
+## 🛡️ CI
 
-Os workflows de CI deste repositório chamam os reusable workflows de `juninmd/base-actions` pelo branch `main` (nunca por SHA), com `permissions` mínimas declaradas no topo, `concurrency` nos fluxos de pull request e sem cron próprio — a automação central da frota cuida das varreduras agendadas.
+Os workflows chamam os modelos reutilizáveis de `juninmd/base-actions@main`.
 
-| Workflow | Guardrail base-actions | Gatilhos |
-| --- | --- | --- |
-| `.github/workflows/validate.yml` | `reusable-validate.yml@main` — build, lint, typecheck, testes, cobertura e segredos | `pull_request`, `push` em `main`/`master` |
-| `.github/workflows/security.yml` | `reusable-security-scan.yml@main` — segredos no histórico git (Gitleaks + TruffleHog) | `push` em `main`/`master`, `pull_request`, `workflow_dispatch` |
-| `.github/workflows/sast.yml` | `reusable-sast.yml@main` — TruffleHog, Trivy, Semgrep e zizmor no filesystem | `push` em `main`/`master`, `pull_request`, `workflow_dispatch` |
-| `.github/workflows/comments-scan.yml` | `reusable-comments-scan.yml@main` — segredos em issues, PRs, reviews e comentários | `issue_comment`, `issues`, `pull_request_review`, `pull_request_review_comment`, `workflow_dispatch` |
-| `.github/workflows/release-drafter.yml` | `reusable-release-drafter.yml@main` — rascunho de release e autolabeler | `push` em `main`/`master`, `pull_request_target` (`opened`, `reopened`, `synchronize`) |
-
-- Actions de terceiros, quando usadas, são fixadas por SHA de commit de 40 caracteres com a tag em comentário; `juninmd/base-actions` é sempre referenciada por `@main`.
-- O `comments-scan` usa apenas gatilhos de eventos e `workflow_dispatch`, sem `schedule`/cron, para preservar o custo de Actions.
-- A configuração do Release Drafter está em `.github/release-drafter.yml` (categorias, autolabeler por Conventional Commits e version resolver).
+| Workflow | O que confere |
+| --- | --- |
+| `validate.yml` | build, lint, tipos, testes e cobertura |
+| `security.yml` | segredos no histórico do git |
+| `sast.yml` | TruffleHog, Trivy, Semgrep e zizmor nos arquivos |
+| `comments-scan.yml` | segredos em issues, PRs e comentários |
+| `release-drafter.yml` | rascunho das notas de versão |
 
 ## 📦 Deploy
 
 O workflow `.github/workflows/pages.yml` faz o build (`npm ci && npm run docs:build` com `GH_PAGES=true`, base `/roadmap-developer/`) e publica `.vitepress/dist` no GitHub Pages a cada push na `master`: <https://juninmd.github.io/roadmap-developer/>
 
 Para publicar sua própria cópia, habilite Settings > Pages > Source: GitHub Actions no seu fork.
-
-O workflow `.github/workflows/validate.yml` roda em pull requests e pushes para `main`/`master` usando a validação reutilizável de `juninmd/base-actions`, que executa build (`npm run build`), lint e testes (`npm test`, cobrindo markdownlint, typecheck e cobertura).
 
 ## 🤝 Contribuição
 
