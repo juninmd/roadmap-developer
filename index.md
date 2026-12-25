@@ -1,5 +1,6 @@
 ---
 layout: home
+title: Roadmap Developer 2026
 
 hero:
   name: Roadmap Developer 2026
@@ -52,7 +53,7 @@ features:
     link: /roadmaps/qa/qa-testing.md
 ---
 
-# 🚀 Por que este Roadmap?
+## 🚀 Por que este Roadmap?
 
 O mercado mudou: assistentes e agentes de código fazem parte do dia a dia, e saber usá-los com critério virou parte do ofício. Fundamentos continuam decisivos.
 

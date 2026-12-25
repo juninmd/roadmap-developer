@@ -50,6 +50,14 @@ describe("shareTags", () => {
   });
 });
 
+describe("home page", () => {
+  // Without a title, VitePress names the page after the first heading below the hero
+  it("is shared with the site name, not with an inner heading", async () => {
+    const { default: home } = await import("../index.md?raw");
+    expect(home.split("---")[1]).toContain(`\ntitle: ${SITE_NAME}\n`);
+  });
+});
+
 describe("trail pages", () => {
   const trails = import.meta.glob<string>("../roadmaps/*/*.md", {
     query: "?raw",
