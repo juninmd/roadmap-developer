@@ -64,6 +64,18 @@ describe("createStorageKey", () => {
 });
 
 describe("normalizeTopics", () => {
+  it("leaves out the navigation block, so a trail can reach 100%", () => {
+    const topics = normalizeTopics([
+      { id: "🏆-desafios-praticos", title: "Desafios Práticos" },
+      { id: "navegacao-por-teclado", title: "Navegação por teclado" },
+      { id: "↩️-navegacao", title: "Navegação" },
+    ]);
+    expect(topics.map((topic) => topic.id)).toEqual([
+      "🏆-desafios-praticos",
+      "navegacao-por-teclado",
+    ]);
+  });
+
   it("trims ids, falls back to id for empty titles and drops duplicates", () => {
     expect(
       normalizeTopics([
