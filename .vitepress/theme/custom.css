@@ -13,10 +13,16 @@
   --vp-home-hero-image-filter: blur(56px);
 }
 
+/* Keeps the logo square: the theme limits width and height apart, which stretched it into an oval. */
 .VPHero .image-src {
-  border-radius: 50%;
-  max-width: 280px;
-  object-fit: cover;
+  width: min(56vw, 280px);
+  height: auto;
+  aspect-ratio: 1;
+}
+@media (max-width: 639px) {
+  .VPHero .image-src {
+    width: 176px;
+  }
 }
 
 .VPFeatures .VPFeature {
