@@ -14,7 +14,10 @@ import {
   type TrailTopic,
 } from "../../utils/trail-progress";
 
+const props = defineProps<{ collapsible?: boolean }>();
+
 const { page } = useData();
+const expanded = ref(!props.collapsible);
 const topics = ref<TrailTopic[]>([]);
 const completed = ref<string[]>([]);
 const ready = ref(false);
@@ -83,6 +86,7 @@ onMounted(() => {
     () => page.value.relativePath,
     async () => {
       await nextTick();
+      expanded.value = !props.collapsible;
       refresh();
     },
   );
@@ -108,7 +112,22 @@ onMounted(() => {
     <p class="tp-count">
       {{ completed.length }} de {{ topics.length }} tópicos concluídos
     </p>
-    <ul class="tp-topics">
+    <button
+      v-if="collapsible"
+      type="button"
+      class="tp-toggle"
+      :aria-expanded="expanded"
+      aria-controls="trail-progress-topics"
+      @click="expanded = !expanded"
+    >
+      {{ expanded ? "Esconder tópicos" : "Marcar tópicos concluídos" }}
+    </button>
+    <ul
+      v-show="expanded"
+      id="trail-progress-topics"
+      class="tp-topics"
+      :class="{ roomy: collapsible }"
+    >
       <li v-for="topic in topics" :key="topic.id">
         <label>
           <input
@@ -126,7 +145,7 @@ onMounted(() => {
       🎉 Trilha concluída! Bora para a próxima.
     </p>
     <button
-      v-if="completed.length"
+      v-if="expanded && completed.length"
       type="button"
       class="tp-reset"
       @click="reset"
@@ -193,6 +212,23 @@ onMounted(() => {
   gap: 4px;
   max-height: 220px;
   overflow-y: auto;
+}
+.tp-topics.roomy {
+  max-height: none;
+  margin-top: 8px;
+}
+.tp-topics.roomy label {
+  padding: 8px 0;
+  font-size: 15px;
+}
+.tp-topics.roomy input {
+  width: 18px;
+  height: 18px;
+}
+.tp-toggle {
+  min-height: 32px;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
 }
 .tp-topics li {
   margin: 0;
