@@ -17,8 +17,8 @@ flowchart TD
     Blue --> DevSec(DevSecOps & AppSec)
     DevSec --> Spec([Especialista])
 
-    style Start fill:#f9f,stroke:#333,stroke-width:2px
-    style Spec fill:#bbf,stroke:#333,stroke-width:2px
+    style Start fill:#5a49e8,stroke:#4b3bd1,color:#fff
+    style Spec fill:#22d3ee,stroke:#0891b2,color:#0b0b0b
 ```
 
 Segurança faz parte do produto, não é etapa final. O profissional da área protege dados, infraestrutura e sistemas, e ajuda times a reduzir risco com controles práticos e mensuráveis.

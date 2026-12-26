@@ -72,6 +72,11 @@
   background: var(--vp-c-bg-soft);
   overflow-x: auto;
 }
+/* Mermaid sizes each node outside .vp-doc; the taller doc line-height would clip the last line of the label. */
+.vp-doc .mermaid foreignObject p {
+  margin: 0;
+  line-height: inherit;
+}
 .vp-doc li {
   margin: 4px 0;
 }
