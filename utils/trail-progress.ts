@@ -43,6 +43,9 @@ export function createStorageKey(relativePath: string): string {
   return `${STORAGE_PREFIX}${normalized || "unknown"}`;
 }
 
+/** Every trail ends with a block of links to other pages, which is not something to study. */
+const NAVIGATION_HEADING = /(^|-)navegacao(-\d+)?$/;
+
 export function normalizeTopics(
   raw: Array<{ id?: string | null; title?: string | null }>,
 ): TrailTopic[] {
@@ -50,7 +53,7 @@ export function normalizeTopics(
   const topics: TrailTopic[] = [];
   for (const item of raw) {
     const id = (item.id ?? "").trim();
-    if (!id || seen.has(id)) continue;
+    if (!id || seen.has(id) || NAVIGATION_HEADING.test(id)) continue;
     seen.add(id);
     topics.push({ id, title: (item.title ?? "").trim() || id });
   }
