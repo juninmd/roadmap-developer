@@ -1,3 +1,7 @@
+---
+description: "Trilha de cibersegurança em português: fundamentos, pentest, Zero Trust, DevSecOps e segurança de IA."
+---
+
 # 🔐 Trilha Cybersecurity: O Guardião Digital
 
 > **Edição 2026:** Zero Trust, DevSecOps, cadeia de suprimentos, criptografia pós-quântica e segurança de IA (LLMs e agentes).

@@ -1,3 +1,7 @@
+---
+description: "A base para qualquer carreira em desenvolvimento: Git, lógica, redes, SQL, Docker, uso de IA com revisão humana e soft skills."
+---
+
 # 🗺️ Trilha Comum: A Base para Toda Jornada DEV
 
 > **Edição 2026 (atualizada em out/2026):** fundamentos, Git/GitHub moderno, desenvolvimento assistido por IA com revisão humana, carreira e soft skills.

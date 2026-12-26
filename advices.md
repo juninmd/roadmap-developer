@@ -1,3 +1,7 @@
+---
+description: "Conselhos de estudo, carreira, saúde mental e uso consciente de IA para quem desenvolve software."
+---
+
 # 🧭 Conselhos para a Aventura DEV: Um Guia de Carreira
 
 > **Edição 2026 (atualizada em out/2026):** dicas de carreira, estudo e uso consciente de IA.

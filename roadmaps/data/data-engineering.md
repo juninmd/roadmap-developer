@@ -1,3 +1,7 @@
+---
+description: "Trilha de engenharia de dados em português: SQL, ETL e ELT, streaming, arquitetura Lakehouse e governança."
+---
+
 # 📊 Trilha Engenharia de Dados: Do Pipeline ao Lakehouse
 
 > **Edição 2026:** Foco em Lakehouse com tabelas abertas, streaming, qualidade de dados e governança para IA.

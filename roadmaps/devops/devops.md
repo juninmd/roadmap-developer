@@ -1,3 +1,7 @@
+---
+description: "Trilha de DevOps em português: Linux, containers, CI/CD, Kubernetes, Platform Engineering, GitOps e observabilidade."
+---
+
 # ♾️ Trilha DevOps: A Ponte entre o Código e o Mundo
 
 > **Edição 2026:** Foco em Platform Engineering, GitOps, Observabilidade com OpenTelemetry e segurança da cadeia de suprimentos.

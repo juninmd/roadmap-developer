@@ -1,3 +1,7 @@
+---
+description: "Trilha de QA em português: estratégia de testes, automação com Playwright, Shift-Left Testing e apoio de IA."
+---
+
 # 🕵️‍♀️ Trilha QA & Software Testing: Garantia de Qualidade
 
 > **Edição 2026:** Automação (Playwright/Cypress), Shift-Left, contract testing, acessibilidade e testes com apoio de IA.
