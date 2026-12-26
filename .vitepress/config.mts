@@ -131,14 +131,18 @@ export default withMermaid(
       ],
 
       socialLinks: [
-        {
-          icon: "github",
-          link: "https://github.com/kamranahmedse/developer-roadmap",
-        }, // Keeping credit or changing to repo link if known
+        { icon: "github", link: "https://github.com/juninmd/roadmap-developer" },
       ],
 
+      editLink: {
+        pattern:
+          "https://github.com/juninmd/roadmap-developer/edit/master/:path",
+        text: "Sugerir uma mudança nesta página",
+      },
+
       footer: {
-        message: "Lançado sob a licença MIT.",
+        message:
+          'Lançado sob a licença MIT. Inspirado em <a href="https://github.com/kamranahmedse/developer-roadmap">roadmap.sh</a>.',
         copyright: "Copyright © 2026 Roadmap Developer",
       },
 
